@@ -99,7 +99,7 @@ jobs:
               --arg name "$(basename "$f")" \
               --arg digest "sha256:$(sha256sum "$f" | cut -d' ' -f1)" \
               --arg version "$version" \
-              --arg repo "$GITHUB_REPOSITORY" \
+              --arg repo "${GITHUB_REPOSITORY#*/}" \
               '{name: $name, digest: $digest, version: $version, registry_url: "https://pypi.org", repository: "keepmeachangelog", github_repository: $repo}' \
               > create-record.json
             gh api -X POST "orgs/${GITHUB_REPOSITORY_OWNER}/artifacts/metadata/storage-record" --input create-record.json
@@ -154,7 +154,7 @@ jobs:
             --arg name "$(node -p 'require("./package.json").name')" \
             --arg digest "sha256:$(sha256sum "$tarball" | cut -d' ' -f1)" \
             --arg version "$(node -p 'require("./package.json").version')" \
-            --arg repo "$GITHUB_REPOSITORY" \
+            --arg repo "${GITHUB_REPOSITORY#*/}" \
             '{name: $name, digest: $digest, version: $version, registry_url: "https://registry.npmjs.org", repository: $name, github_repository: $repo}' \
             > create-record.json
           gh api -X POST "orgs/${GITHUB_REPOSITORY_OWNER}/artifacts/metadata/storage-record" --input create-record.json
