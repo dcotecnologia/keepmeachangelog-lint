@@ -32,7 +32,7 @@ On Node projects, see [Node projects](#node-projects-packagejson).
 ```yaml
 repos:
   - repo: https://github.com/dcotecnologia/keepmeachangelog-lint
-    rev: v0.4.0
+    rev: v1.0.0
     hooks:
       - id: keepmeachangelog-lint
         args: [--fix]
@@ -97,7 +97,7 @@ With pre-commit, no npm package is needed (pre-commit builds its own Python envi
 ```yaml
 repos:
   - repo: https://github.com/dcotecnologia/keepmeachangelog-lint
-    rev: v0.4.0
+    rev: v1.0.0
     hooks:
       - id: keepmeachangelog-lint
         args: [--version-from, package.json]

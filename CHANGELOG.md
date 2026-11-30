@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-30
+
 ### Added
 
 - Add an Install section to the README (PyPI page), and options, rules, GitHub Actions usage and a license file to the npm README
@@ -52,7 +54,8 @@ All notable changes to this project will be documented in this file. The format 
 - Add formatting checks (spacing, section names, headings, version links) and `--fix` to correct them
 - Add `--config`, `--validation-depth`, `--version` and `--version-from` options
 
-[Unreleased]: https://github.com/dcotecnologia/keepmeachangelog-lint/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/dcotecnologia/keepmeachangelog-lint/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/dcotecnologia/keepmeachangelog-lint/compare/v0.4.0...v1.0.0
 [0.4.0]: https://github.com/dcotecnologia/keepmeachangelog-lint/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/dcotecnologia/keepmeachangelog-lint/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/dcotecnologia/keepmeachangelog-lint/compare/v0.1.0...v0.2.0
