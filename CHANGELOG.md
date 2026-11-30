@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+### Changed
+
+- Declare the supported Python versions, license and `Typing :: Typed` in the PyPI metadata, ship `py.typed`, and add `bugs`, `funding` and `publishConfig` to the npm package
+
 ## [0.4.0] - 2026-11-26
 
 ### Added
