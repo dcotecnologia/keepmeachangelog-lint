@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+### Added
+
+- Link the PyPI and npm releases to GitHub as linked artifacts (artifact metadata storage records) and show the npm publish as an `npm` deployment
+
 ### Changed
 
 - Declare the supported Python versions, license and `Typing :: Typed` in the PyPI metadata, ship `py.typed`, and add `bugs`, `funding` and `publishConfig` to the npm package
