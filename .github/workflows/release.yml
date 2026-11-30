@@ -109,6 +109,9 @@ jobs:
     name: Publish to npm
     needs: publish-pypi
     runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/keepmeachangelog
     permissions:
       contents: read
       id-token: write
