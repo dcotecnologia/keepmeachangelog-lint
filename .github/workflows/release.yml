@@ -76,6 +76,7 @@ jobs:
       url: https://pypi.org/project/keepmeachangelog/
     permissions:
       id-token: write
+      artifact-metadata: write
     steps:
       - name: Download distributions
         uses: actions/download-artifact@v8
@@ -86,6 +87,24 @@ jobs:
       - name: Publish to PyPI (trusted publishing)
         uses: pypa/gh-action-pypi-publish@release/v1
 
+      - name: Link the distributions to PyPI (artifact metadata storage record)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          for f in dist/*; do
+            jq -n \
+              --arg name "$(basename "$f")" \
+              --arg digest "sha256:$(sha256sum "$f" | cut -d' ' -f1)" \
+              --arg version "$version" \
+              --arg repo "$GITHUB_REPOSITORY" \
+              '{name: $name, digest: $digest, version: $version, registry_url: "https://pypi.org", repository: "keepmeachangelog", github_repository: $repo}' \
+              > create-record.json
+            gh api -X POST "orgs/${GITHUB_REPOSITORY_OWNER}/artifacts/metadata/storage-record" --input create-record.json
+          done
+
   publish-npm:
     name: Publish to npm
     needs: publish-pypi
@@ -93,6 +112,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      artifact-metadata: write
     defaults:
       run:
         working-directory: npm
@@ -122,3 +142,19 @@ jobs:
         run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Link the package to npm (artifact metadata storage record)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tarball="$(npm pack --silent)"
+          jq -n \
+            --arg name "$(node -p 'require("./package.json").name')" \
+            --arg digest "sha256:$(sha256sum "$tarball" | cut -d' ' -f1)" \
+            --arg version "$(node -p 'require("./package.json").version')" \
+            --arg repo "$GITHUB_REPOSITORY" \
+            '{name: $name, digest: $digest, version: $version, registry_url: "https://registry.npmjs.org", repository: $name, github_repository: $repo}' \
+            > create-record.json
+          gh api -X POST "orgs/${GITHUB_REPOSITORY_OWNER}/artifacts/metadata/storage-record" --input create-record.json
