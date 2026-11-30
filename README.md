@@ -16,6 +16,17 @@ Linter for changelogs following [Keep a Changelog 1.1.0](https://keepachangelog.
 
 To use it in GitHub Actions, see [`keepmeachangelog-action`](https://github.com/dcotecnologia/keepmeachangelog-action), which reads a changelog entry and validates it with this linter.
 
+## Install
+
+```sh
+uvx keepmeachangelog CHANGELOG.md      # run without installing (uv)
+pipx run keepmeachangelog CHANGELOG.md # run without installing (pipx)
+pip install keepmeachangelog           # or install it (Python 3.11+, no dependencies)
+keepmeachangelog CHANGELOG.md
+```
+
+On Node projects, see [Node projects](#node-projects-packagejson).
+
 ## pre-commit
 
 ```yaml

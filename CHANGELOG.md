@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file. The format 
 
 ### Added
 
+- Add an Install section to the README (PyPI page), and options, rules, GitHub Actions usage and a license file to the npm README
 - Document every command line option, the exit codes and `--format github` in the README
 - Run the npm wrapper tests and check that the Python and npm versions match in the tests workflow, and add timeouts to its jobs
 - Add `--format github`, which prints problems as GitHub workflow annotations (inline on pull requests)
