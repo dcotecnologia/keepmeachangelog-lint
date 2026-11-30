@@ -6,7 +6,12 @@ All notable changes to this project will be documented in this file. The format 
 
 ### Added
 
+- Add `--format github`, which prints problems as GitHub workflow annotations (inline on pull requests)
 - Link the PyPI and npm releases to GitHub as linked artifacts (artifact metadata storage records) and show the npm publish as an `npm` deployment
+
+### Fixed
+
+- Report a changelog that is not valid UTF-8 as `cannot read` instead of crashing with a traceback
 
 ### Changed
 

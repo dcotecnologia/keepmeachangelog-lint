@@ -432,3 +432,24 @@ def test_release_diff_prerelease_to_different_release():
     from keepmeachangelog.linter import _release_diff
 
     assert _release_diff("1.2.3-rc.1", "1.3.0") == "minor"
+
+
+def test_github_format_prints_annotations(tmp_path, capsys):
+    f = tmp_path / "CHANGELOG.md"
+    f.write_text("# Changelog\n\n## [1.0.0] - 2024-13-01\n")
+    assert main(["--format", "github", str(f)]) == 1
+    out = capsys.readouterr().out
+    assert f"::error file={f},line=3::invalid date '2024-13-01'" in out
+
+
+def test_github_format_escapes_workflow_commands():
+    from keepmeachangelog.cli import _escape
+
+    assert _escape("100%\r\nnext") == "100%25%0D%0Anext"
+
+
+def test_undecodable_file_is_reported_not_raised(tmp_path, capsys):
+    f = tmp_path / "CHANGELOG.md"
+    f.write_bytes(b"\xff\xfe\x00bad")
+    assert main([str(f)]) == 1
+    assert "cannot read" in capsys.readouterr().err

@@ -14,8 +14,8 @@ from .linter import Config, format_text, lint
 
 
 def load_config(path: Path) -> Config:
-    """Load a TOML file; keys may be top-level or under [tool.keepmeachangelog-
-    lint]."""
+    """Load a TOML file; keys may be top-level or under
+    [tool.keepmeachangelog]."""
     data = tomllib.loads(path.read_text(encoding="utf-8"))
     data = data.get("tool", {}).get("keepmeachangelog", data)
     known = {
@@ -56,6 +56,11 @@ def _version_from(path: str) -> str:
     return tomllib.loads(text)["project"]["version"]
 
 
+def _escape(message: str) -> str:
+    """Escape a message for a GitHub workflow command."""
+    return message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
 def _installed_version() -> str:
     """Return the installed version, or the one the npm wrapper passes in."""
     try:
@@ -91,6 +96,13 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="rewrite files in canonical format (spacing, section names, links)",
     )
+    p.add_argument(
+        "--format",
+        choices=("text", "github"),
+        default="text",
+        help="how problems are printed: 'text' (default) or 'github' "
+        "(workflow annotations, shown inline on pull requests)",
+    )
     args = p.parse_args(argv)
     if len(args.files) == 1 and not Path(args.files[0]).exists():
         if args.files[0] == "version":
@@ -120,7 +132,7 @@ def main(argv: list[str] | None = None) -> int:
             path = path / "CHANGELOG.md"
         try:
             text = path.read_text(encoding="utf-8")
-        except OSError as e:
+        except (OSError, UnicodeDecodeError) as e:
             print(f"{path}: cannot read: {e}", file=sys.stderr)
             rc = 1
             continue
@@ -132,7 +144,10 @@ def main(argv: list[str] | None = None) -> int:
                 text = fixed
         problems = lint(text, config)
         for prob in problems:
-            print(f"{f}:{prob.line}: {prob.message}")
+            if args.format == "github":
+                print(f"::error file={path},line={prob.line}::{_escape(prob.message)}")
+            else:
+                print(f"{f}:{prob.line}: {prob.message}")
         if problems:
             rc = 1
         else:
