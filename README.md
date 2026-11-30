@@ -92,6 +92,33 @@ repos:
         args: [--version-from, package.json]
 ```
 
+## Command line
+
+```text
+keepmeachangelog [options] [FILES...]     # default: CHANGELOG.md; directories use CHANGELOG.md inside
+keepmeachangelog version                  # print the installed version
+keepmeachangelog help
+```
+
+| Option | What it does |
+| --- | --- |
+| `--config FILE` | TOML config file (see [Config](#config)) |
+| `--validation-depth N` | only validate the newest N released versions |
+| `--version X` | require a changelog entry for version X |
+| `--version-from FILE` | like `--version`, read from a `pyproject.toml` or `package.json` |
+| `--fix` | rewrite the files in canonical format (spacing, section names, links) |
+| `--format text\|github` | `text` (default) prints `file:line: message`; `github` prints workflow annotations |
+
+Exit codes: `0` all files valid, `1` problems found or a file cannot be read, `2` invalid config.
+
+### In GitHub Actions
+
+`--format github` shows each problem inline on the pull request:
+
+```yaml
+- run: uvx keepmeachangelog --format github --version-from pyproject.toml CHANGELOG.md
+```
+
 ## Config
 
 `--config path/to/file.toml` (keys at top level, or under `[tool.keepmeachangelog]`

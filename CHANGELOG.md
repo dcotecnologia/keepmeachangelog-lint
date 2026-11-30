@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file. The format 
 
 ### Added
 
+- Document every command line option, the exit codes and `--format github` in the README
 - Run the npm wrapper tests and check that the Python and npm versions match in the tests workflow, and add timeouts to its jobs
 - Add `--format github`, which prints problems as GitHub workflow annotations (inline on pull requests)
 - Link the PyPI and npm releases to GitHub as linked artifacts (artifact metadata storage records) and show the npm publish as an `npm` deployment
